@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OX गेम (Tic-Tac-Toe)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f4f8;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        #status {
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #0077cc;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 8px;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .cell {
+            width: 100px;
+            height: 100px;
+            background-color: #ffffff;
+            border: 2px solid #333;
+            font-size: 48px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .cell:hover {
+            background-color: #e6f2ff;
+        }
+        button {
+            margin-top: 25px;
+            padding: 10px 25px;
+            font-size: 18px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>OX गेम (फुली-गोळा)</h1>
+    <div id="status">खेळाडू X ची पाळी</div>
+
+    <div class="board" id="board">
+        <div class="cell" onclick="makeMove(0)"></div>
+        <div class="cell" onclick="makeMove(1)"></div>
+        <div class="cell" onclick="makeMove(2)"></div>
+        <div class="cell" onclick="makeMove(3)"></div>
+        <div class="cell" onclick="makeMove(4)"></div>
+        <div class="cell" onclick="makeMove(5)"></div>
+        <div class="cell" onclick="makeMove(6)"></div>
+        <div class="cell" onclick="makeMove(7)"></div>
+        <div class="cell" onclick="makeMove(8)"></div>
+    </div>
+
+    <button onclick="resetGame()">पुन्हा खेळा (Restart)</button>
+
+    <script>
+        let currentPlayer = "X";
+        let gameBoard = ["", "", "", "", "", "", "", "", ""];
+        let gameActive = true;
+
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // आडव्या ओळी
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // उभ्या ओळी
+            [0, 4, 8], [2, 4, 6]             // तिरप्या ओळी
+        ];
+
+        function makeMove(index) {
+            if (gameBoard[index] !== "" || !gameActive) return;
+
+            gameBoard[index] = currentPlayer;
+            const cells = document.getElementsByClassName("cell");
+            cells[index].innerText = currentPlayer;
+            cells[index].style.color = currentPlayer === "X" ? "#e63946" : "#1d3557";
+
+            checkWinner();
+        }
+
+        function checkWinner() {
+            let roundWon = false;
+
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                if (gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c]) {
+                    roundWon = true;
+                    break;
+                }
+            }
+
+            if (roundWon) {
+                document.getElementById("status").innerText = `अभिनंदन! खेळाडू ${currentPlayer} जिंकला! 🎉`;
+                gameActive = false;
+                return;
+            }
+
+            if (!gameBoard.includes("")) {
+                document.getElementById("status").innerText = "सामना बरोबरीत (Draw) सुटला!";
+                gameActive = false;
+                return;
+            }
+
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            document.getElementById("status").innerText = `खेळाडू ${currentPlayer} ची पाळी`;
+        }
+
+        function resetGame() {
+            currentPlayer = "X";
+            gameBoard = ["", "", "", "", "", "", "", "", ""];
+            gameActive = true;
+            document.getElementById("status").innerText = "खेळाडू X ची पाळी";
+            const cells = document.getElementsByClassName("cell");
+            for (let cell of cells) {
+                cell.innerText = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
